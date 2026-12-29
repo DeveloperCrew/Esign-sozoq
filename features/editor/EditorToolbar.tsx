@@ -22,6 +22,7 @@ const insertTools = [
 ] as const;
 
 type Props = {
+  filename: ReactNode;
   history: Pick<Annotations, "canUndo" | "canRedo" | "undo" | "redo">;
   ready: boolean;
   railOpen: boolean;
@@ -32,6 +33,7 @@ type Props = {
 };
 
 export function EditorToolbar({
+  filename,
   history,
   ready,
   railOpen,
@@ -55,6 +57,13 @@ export function EditorToolbar({
   return (
     <>
       <header className="editor-header">
+        {filename}
+        <div className="mobile-history">
+          <button aria-label="Back" onClick={requestClose}>
+            <ArrowLeft />
+          </button>
+          {historyControls}
+        </div>
         <button
           onClick={requestClose}
           className="editor-logo"
@@ -62,13 +71,6 @@ export function EditorToolbar({
         >
           <Logo />
         </button>
-        <div className="mobile-history">
-          <button aria-label="Back" onClick={requestClose}>
-            <ArrowLeft />
-          </button>
-          {historyControls}
-        </div>
-
         <div className="editor-end">{children}</div>
       </header>
       <nav className="editor-ribbon" aria-label="Editing tools">

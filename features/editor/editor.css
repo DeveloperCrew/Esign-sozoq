@@ -62,12 +62,11 @@
   color: white;
   opacity: 0.48;
 }
-.editor button svg:not(.site-wordmark) {
+.editor button svg {
   width: 18px;
   height: 18px;
   flex: none;
 }
-.editor-header,
 .editor-end,
 .editor-ribbon,
 .desktop-history,
@@ -84,12 +83,17 @@
   align-items: center;
 }
 .editor-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   height: 60px;
   flex: none;
-  justify-content: space-between;
   padding: 0 16px;
   background: white;
   gap: 12px;
+}
+.editor-logo .site-wordmark {
+  width: 68px;
 }
 .editor-header button.editor-logo:hover {
   background: transparent;
@@ -539,13 +543,25 @@
   font-size: 13px;
   color: var(--zd-danger);
 }
+@media (max-width: 479px) {
+  .editor .editor-header {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    padding-block: 6px;
+    row-gap: 4px;
+  }
+  .editor-logo {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+}
 @media (max-width: 768px) {
   .editor-header {
     padding: 0 8px;
     gap: 0;
   }
-  .editor .editor-header .editor-logo,
-  .editor-end .file-name,
+  .editor-header .file-name,
   .desktop-history,
   .editor .quick-actions button:not(:first-child) {
     display: none;

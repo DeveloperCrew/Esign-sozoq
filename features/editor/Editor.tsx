@@ -126,6 +126,7 @@ export default function Editor({
     >
       <div className="editor-body" inert={!!tool || !!panel}>
         <EditorToolbar
+          filename={filename}
           history={annotations}
           ready={!!ratio}
           railOpen={railOpen}
@@ -136,7 +137,6 @@ export default function Editor({
             setTool(label);
           }}
         >
-          {filename}
           <div className="quick-actions">{actions}</div>
           <button
             className="primary"
