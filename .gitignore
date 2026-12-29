@@ -1,0 +1,52 @@
+# Dependencies and package caches
+node_modules/
+.npm/
+.pnpm-store/
+.pnp.*
+
+# Next.js, TypeScript and build output
+/.next/
+/out/
+/build/
+/dist/
+/.turbo/
+/next-env.d.ts
+*.tsbuildinfo
+
+# Recreated from pdfjs-dist by scripts/pdf-assets.mjs
+/public/pdfjs/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel/
+.netlify/
+
+# Tests, logs and temporary work
+/.work/
+/coverage/
+/playwright-report/
+/test-results/
+.cache/
+.eslintcache
+*.log
+*.log.*
+
+# Local editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Required snapshots, including when a global rule ignores archives
+!/offline/pages/*.gz

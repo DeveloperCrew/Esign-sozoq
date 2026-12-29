@@ -1,0 +1,292 @@
+/* Scoped values from the supplied document editor theme. */
+.editor {
+  --zd-accent: #1f75db;
+  --zd-accent-strong: #1a67c6;
+  --zd-accent-mid: #6da5e8;
+  --zd-accent-tint: #e3eefb;
+  --zd-accent-tint-mid: #95bdee;
+  --zd-danger: #e5484d;
+  --zd-success: #059669;
+  --zd-brand-green: #24a574;
+  --zd-foreground: #0d0d0d;
+  --zd-background: #fcfcfc;
+  --zd-surface: #f0f2f3;
+  --zd-neutral-tint: #f4f5f5;
+  --zd-neutral-line: #e6e6e9;
+  --zd-muted: #5d5d5d;
+  --zd-ink-soft: #282829;
+  --zd-shadow-medium: 0 4px 16px 0 rgba(0, 0, 0, 0.08);
+  --zd-surface-raised: #ffffff;
+  --zd-on-accent: #ffffff;
+  --zd-ink-muted: #424243;
+  --zd-tertiary: #a3a3a3;
+  --zd-tool-green: #10b981;
+  --zd-radius-sm: 8px;
+  --zd-radius-md: 12px;
+  --zd-radius-lg: 16px;
+  --zd-radius-pill: 9999px;
+  --zd-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --zd-shadow-dropdown:
+    0 2px 8px 0 #0000000f, 0 -6px 12px 0 #00000008, 0 14px 28px 0 #00000014;
+  --zd-shadow-modal: 0 2px 8px 0 #0000000f, 0 24px 70px 0 #00000024;
+  --zd-hairline: rgba(13, 13, 13, 0.1);
+  --zd-hairline-strong: rgba(13, 13, 13, 0.2);
+  --zd-divider: rgba(13, 13, 13, 0.08);
+  --zd-hover-nav: rgba(232, 232, 232, 0.5);
+  --zd-hover-row-strong: rgba(13, 13, 13, 0.06);
+  --zd-body: #333333;
+  --zd-scrim: rgba(13, 13, 13, 0.4);
+  --zd-scrim-blur: 8px;
+  --zd-glass: var(--zd-hover-nav);
+  --zd-glass-blur: 24px;
+  --zd-modal-width-task: 480px;
+  --zd-modal-width-confirm: 400px;
+}
+@font-face {
+  font-family: "Editor Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Anton-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Archivo Black";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/ArchivoBlack-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Arimo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Arimo-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Arimo Medium";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Arimo-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Arimo SemiBold";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Arimo-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Caladea";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Caladea-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Carlito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Carlito-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Cascadia Code";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Cascadia.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Comic Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/ComicNeue-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Comic Neue Light";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/ComicNeue-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Courier Prime";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/CourierPrime-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor DejaVu Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/DejaVuSans.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor DejaVu Sans Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/DejaVuSansMono.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor DejaVu Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/DejaVuSerif.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/EBGaramond-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Fascinate";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Fascinate-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Liberation Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/LiberationMono-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Liberation Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/LiberationSans-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Liberation Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/LiberationSerif-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Libre Baskerville";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/LibreBaskerville-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor NanumGothic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NanumGothic-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor NanumGothicExtraBold";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NanumGothic-ExtraBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NotoSans-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Noto Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NotoSansArabic-VariableFont_wdth,wght.ttf")
+    format("truetype");
+}
+@font-face {
+  font-family: "Editor Noto Sans JP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NotoSansJP-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Noto Sans Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NotoSansMono-VariableFont_wdth,wght.ttf")
+    format("truetype");
+}
+@font-face {
+  font-family: "Editor Noto Sans TC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NotoSansTC-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Noto Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/NotoSerif-VariableFont_wdth,wght.ttf")
+    format("truetype");
+}
+@font-face {
+  font-family: "Editor Oswald";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Oswald-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Roboto Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/RobotoMono-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Varela Round";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/VarelaRound-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Caveat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Caveat-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Marck Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/MarckScript-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Meddon";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Meddon-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Editor Pacifico";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/editor/Pacifico-Regular.ttf") format("truetype");
+}
