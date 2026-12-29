@@ -8,7 +8,7 @@ Run `npm ci` with Node.js 24 and then `npm run dev`. Open [localhost:3000](http:
 
 Choose or drop a PDF, PNG or JPEG up to 100 MB. Use Sign, Text, Date or Image to place annotations. You can move, resize, duplicate, undo and redo changes. Done offers download, printing and system sharing where available. Signatures are embedded as images without a digital certificate.
 
-Files stay in the browser. There is no backend or account storage. The usage figures on the homepage are static reference content.
+Files stay in the browser. There is no backend or account storage.
 
 ## Project structure
 

@@ -180,34 +180,6 @@ svg, canvas, img { display: block; }
   font-weight: 500;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  text-align: center;
-}
-
-.stats > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.stats bdi {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-}
-
-.stats span {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.25;
-}
-
 .upload-notice {
   position: fixed;
   bottom: 90px;
@@ -236,17 +208,6 @@ svg, canvas, img { display: block; }
 
 @media (min-width: 560px) {
   .upload { padding-block: 64px; }
-  .stats {
-    display: flex;
-    gap: 24px;
-  }
-  .stats > div {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 6px;
-  }
-  .stats bdi { font-size: 20px; }
-  .stats span { font-size: 14px; }
 }
 
 @media (min-width: 640px) {
@@ -255,7 +216,6 @@ svg, canvas, img { display: block; }
   .mobile-hint { display: none; }
   .upload-action { width: auto; }
   .document-icon { width: 48px; height: 48px; }
-  .stats { gap: 48px; }
 }
 
 @media (min-width: 768px) {

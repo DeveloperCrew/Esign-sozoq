@@ -3,12 +3,6 @@
 import { Upload } from "lucide-react";
 import { useUpload } from "./useUpload";
 
-const stats = [
-  { value: "1.1M", label: "documents signed", dir: "auto" },
-  { value: "22M", label: "files processed", dir: "auto" },
-  { value: "40+", label: "countries", dir: "ltr" },
-];
-
 export function Hero() {
   const { input, selectFile, dropzone, overlay } = useUpload();
 
@@ -74,14 +68,6 @@ export function Hero() {
         onChange={selectFile}
       />
 
-      <div className="stats">
-        {stats.map(({ value, label, dir }) => (
-          <div key={label}>
-            <bdi dir={dir}>{value}</bdi>
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
       {overlay}
     </section>
   );
