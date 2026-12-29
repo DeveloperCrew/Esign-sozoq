@@ -47,6 +47,3 @@ node_modules/
 .DS_Store
 Thumbs.db
 Desktop.ini
-
-# Required snapshots, including when a global rule ignores archives
-!/offline/pages/*.gz

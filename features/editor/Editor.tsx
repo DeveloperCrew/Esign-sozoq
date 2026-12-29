@@ -40,8 +40,7 @@ export default function Editor({
   const [panel, setPanel] = useState<"done" | "close">();
 
   const annotations = useAnnotations(page, ratio);
-  const { marks, current, undo, redo, remove, update, insert, stamp } =
-    annotations;
+  const { marks, current, undo, redo, remove, update, insert } = annotations;
   const { name, setName, valid, saving, disabled, notice, output } = useExport(
     file.name,
     source,
@@ -134,8 +133,7 @@ export default function Editor({
           requestClose={requestClose}
           onTool={(label) => {
             collapseMobileRail();
-            if (label === "Check" || label === "Highlight") stamp(label);
-            else setTool(label);
+            setTool(label);
           }}
         >
           {filename}

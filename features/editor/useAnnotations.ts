@@ -32,31 +32,6 @@ export function useAnnotations(page: number, ratio: number) {
     commit([...marks, mark]);
     setSelected(mark.id);
   }
-  function stamp(kind: "Check" | "Highlight") {
-    const pad = document.createElement("canvas");
-    pad.width = kind === "Check" ? 128 : 640;
-    pad.height = kind === "Check" ? 128 : 70;
-    const ctx = pad.getContext("2d")!;
-    if (kind === "Check") {
-      ctx.strokeStyle = "#101418";
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 12;
-      ctx.beginPath();
-      ctx.moveTo(12, 72);
-      ctx.lineTo(47, 103);
-      ctx.lineTo(116, 23);
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = "rgba(255,220,0,.42)";
-      ctx.fillRect(0, 0, pad.width, pad.height);
-    }
-    insert(
-      pad.toDataURL(),
-      pad.width / pad.height,
-      kind === "Check" ? 0.04 : 0.22,
-    );
-  }
   function update(
     m: Mark,
     x: number,
@@ -86,7 +61,6 @@ export function useAnnotations(page: number, ratio: number) {
     selected,
     setSelected,
     insert,
-    stamp,
     update,
     remove,
     end,

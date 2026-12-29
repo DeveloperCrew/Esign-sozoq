@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { OfflineDialog } from "@/features/offline/OfflineDialog";
-import "@/styles/design.css";
-import "@/styles/interactions.css";
-import "@/features/offline/offline.css";
+import { BRAND_NAME } from "@/lib/brand";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sign PDF Online - Secure Electronic Signatures | Zendocs",
+  title: `Sign PDF Online - Secure Electronic Signatures | ${BRAND_NAME}`,
   description:
     "Add electronic signatures to PDF documents online. Our secure signing solution helps you sign documents professionally in seconds.",
   robots: { index: false, follow: false },
@@ -20,13 +16,7 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      dir="ltr"
-      translate="no"
-      className="antialiased"
-      data-scroll-behavior="smooth"
-    >
+    <html lang="en" dir="ltr" translate="no">
       <head>
         <link
           rel="preload"
@@ -36,14 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           crossOrigin="anonymous"
         />
       </head>
-      <body>
-        <div className="bg-background flex min-h-[100dvh] flex-col">
-          <Header />
-          {children}
-          <Footer />
-        </div>
-        <OfflineDialog />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

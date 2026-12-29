@@ -1,5 +1,5 @@
 {
-  "name": "zendocs-sign-pdf",
+  "name": "sozoqesign",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "check:links": "node scripts/check-local-links.cjs",
     "predev": "node scripts/pdf-assets.mjs",
     "prebuild": "node scripts/pdf-assets.mjs"
   },

@@ -1,13 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type DragEvent,
-  type KeyboardEvent,
-  type ChangeEvent,
-} from "react";
+import { useRef, useState, type DragEvent, type ChangeEvent } from "react";
+
 const Editor = dynamic(() => import("@/features/editor/Editor"), {
   ssr: false,
   loading: () => (
@@ -16,24 +10,13 @@ const Editor = dynamic(() => import("@/features/editor/Editor"), {
     </div>
   ),
 });
-export function openPicker() {
-  document.getElementById("document-input")?.click();
-}
+
 export function useUpload() {
   const input = useRef<HTMLInputElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
   const [file, setFile] = useState<File>();
   const [error, setError] = useState("");
-  const [showSticky, setSticky] = useState(false);
   const [drag, setDrag] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setSticky(!entry.isIntersecting),
-      { rootMargin: "-60px 0px 0px" },
-    );
-    observer.observe(trigger.current!);
-    return () => observer.disconnect();
-  }, []);
+
   function choose(selected?: File) {
     if (!selected) return;
     if (selected.size > 100 * 1024 * 1024) {
@@ -55,15 +38,6 @@ export function useUpload() {
   const dropzone = {
     "data-dragging": drag || undefined,
     onClick: browse,
-    onKeyDown: (e: KeyboardEvent) => {
-      if (
-        e.target === e.currentTarget &&
-        (e.key === "Enter" || e.key === " ")
-      ) {
-        e.preventDefault();
-        browse();
-      }
-    },
     onDragOver: (e: DragEvent) => {
       e.preventDefault();
       setDrag(true);
@@ -88,5 +62,5 @@ export function useUpload() {
       </button>
     </div>
   ) : null;
-  return { dropzone, selectFile, browse, input, trigger, showSticky, overlay };
+  return { dropzone, selectFile, input, overlay };
 }

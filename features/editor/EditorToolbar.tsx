@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 import {
   ArrowLeft,
   CalendarDays,
-  Check,
-  Highlighter,
   Image as ImageIcon,
   PanelLeft,
   Redo2,
@@ -12,6 +10,7 @@ import {
   Undo2,
 } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { BRAND_NAME } from "@/lib/brand";
 import type { InsertTool } from "./Signature";
 import type { Annotations } from "./useAnnotations";
 
@@ -20,8 +19,6 @@ const insertTools = [
   { label: "Text", Icon: Type },
   { label: "Date", Icon: CalendarDays },
   { label: "Image", Icon: ImageIcon },
-  { label: "Check", Icon: Check },
-  { label: "Highlight", Icon: Highlighter },
 ] as const;
 
 type Props = {
@@ -29,7 +26,7 @@ type Props = {
   ready: boolean;
   railOpen: boolean;
   toggleRail: () => void;
-  onTool: (tool: InsertTool | "Check" | "Highlight") => void;
+  onTool: (tool: InsertTool) => void;
   requestClose: () => void;
   children: ReactNode;
 };
@@ -61,7 +58,7 @@ export function EditorToolbar({
         <button
           onClick={requestClose}
           className="editor-logo"
-          aria-label="Back to Zendocs"
+          aria-label={`Back to ${BRAND_NAME}`}
         >
           <Logo />
         </button>
